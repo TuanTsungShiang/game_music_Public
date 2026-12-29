@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dionysus 深夜酒館</title>
-<meta name="description" content="一首中世紀奇幻風的酒館音樂。可以聽整首，也可以把 15 個聲音拆開，一個一個聽。">
-<meta property="og:title" content="Dionysus 深夜酒館・吟遊詩人">
-<meta property="og:description" content="一首中世紀奇幻風的酒館音樂，可以把每個樂器拆開來聽。">
+<title>Dionysus 奇幻酒館</title>
+<meta name="description" content="酒神戴歐尼修斯的酒館，在另一個世界。吟遊詩人每晚都唱不同的故事：英雄、戰場、地下城。">
+<meta property="og:title" content="Dionysus 奇幻酒館｜Project Orpheus">
+<meta property="og:description" content="酒神戴歐尼修斯的酒館，在另一個世界。吟遊詩人每晚都唱不同的故事：英雄、戰場、地下城。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tuantsungshiang.github.io/game_music_Public/">
-<meta property="og:image" content="https://tuantsungshiang.github.io/game_music_Public/og.jpg">
+<meta property="og:image" content="https://tuantsungshiang.github.io/game_music_Public/albums/dionysus/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 這一頁由 game_music 的 tools/build_site.py 產生,請改 web/page.html,不要直接改這裡 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a0d14'/%3E%3Cpath d='M16 5c5 6 8 9 8 14a8 8 0 0 1-16 0c0-4 3-5 4-8 2 1 3 3 3 4 2-3 2-6 1-10z' fill='%23ff7a3c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
 <style>
-@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(fonts/cinzel-600.woff2) format("woff2")}
-@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(fonts/cinzel-900.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(./fonts/cinzel-600.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(./fonts/cinzel-900.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#1e0f10;--deep:#130a0a;--ink:#fbeee6;--dim:#d5aea6;--line:#4c2a28;--hot:#ff7a3c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -26,24 +27,31 @@ button:focus-visible,input:focus-visible,a:focus-visible,.wave:focus-visible{out
 button:disabled{opacity:.5;cursor:default}
 a{color:inherit;text-underline-offset:3px}
 .in{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}
+body{transition:background .9s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{position:relative;height:min(74vh,680px);min-height:440px;overflow:hidden;background:var(--deep)}
-#scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 40%}
-.shade{position:absolute;inset:0;background:linear-gradient(#0c0707cc,#0c070766 34%,#0c070700 58%),linear-gradient(90deg,#0c070780,#0c070700 45%)}
-#glow{position:absolute;inset:0;background:radial-gradient(circle at 83% 62%,#ff9a4588,#e8582a33 26%,#e8582a00 52%);opacity:0;transition:opacity .15s linear}
-.hero .in{position:relative;height:100%;display:flex;flex-direction:column;padding-block:clamp(22px,4vw,44px)}
-.hero h1{font:900 clamp(46px,8vw,96px)/1.12 Cinzel,"Noto Serif TC",serif;text-shadow:0 2px 18px #130a0a}
-.hero p{margin:0;font:600 clamp(18px,2.4vw,26px)/1.4 "Noto Serif TC",serif;text-shadow:0 1px 10px #130a0a}
+.hero{position:relative;height:min(78vh,740px);min-height:480px;overflow:hidden;background:var(--deep)}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.cover.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(#090607cc,#09060766 32%,#09060700 56%),linear-gradient(90deg,#09060780,#09060700 45%),linear-gradient(0deg,#090607e6,#09060700 26%)}
+#glow{position:absolute;inset:0;opacity:0;transition:opacity .15s linear}
+.hero .in{position:relative;height:100%;display:flex;flex-direction:column;padding-block:clamp(22px,4vw,44px) 0}
+.hero h1{font:900 clamp(42px,8vw,96px)/1.12 Cinzel,"Noto Serif TC",serif;text-shadow:0 2px 18px #090607}
+.hero p{margin:0;font:600 clamp(18px,2.4vw,26px)/1.4 "Noto Serif TC",serif;text-shadow:0 1px 10px #090607}
 .hero .prj{font:600 clamp(15px,1.7vw,19px)/1.4 Cinzel,"Noto Serif TC",serif;margin-bottom:6px}
-#line{grid-column:1/-1;margin:0;font:600 clamp(17px,2.2vw,22px)/1.4 "Noto Serif TC",serif}
+#doors{margin-top:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:clamp(8px,2vw,24px)}
+#doors a{display:block;text-decoration:none;padding:12px 0 16px;border-top:2px solid #fbeee655;color:#fbeee6c9}
+#doors b{display:block;font:600 clamp(12px,1.9vw,20px)/1.3 Cinzel,serif}
+#doors span{font-size:clamp(13px,1.4vw,15px)}
+#doors a:hover{color:#fbeee6;border-color:#fbeee6}
+#doors a[aria-current]{color:#fff;border-color:var(--hot)}
 </style>
 <section class="hero">
-<video id="scene" src="tavern.mp4" poster="tavern.jpg" autoplay muted loop playsinline aria-label="深夜的酒館，吟遊詩人坐在壁爐旁彈魯特琴，酒客圍著他聽"></video><div class="shade"></div><div id="glow"></div>
-<div class="in"><p class="prj">Project Orpheus</p><h1>Dionysus</h1><p>深夜酒館・吟遊詩人</p></div>
+<div id="covers"></div><div class="shade"></div><div id="glow"></div>
+<div class="in"><p class="prj">Project Orpheus</p><h1 id="name"></h1><p id="tag"></p><nav id="doors" aria-label="選一間店"></nav></div>
 </section>
 
 <style>
@@ -55,19 +63,20 @@ a{color:inherit;text-underline-offset:3px}
 #seek i{position:absolute;inset-block:0;left:calc(var(--p,0)*100%);width:2px;background:var(--ink)}
 #time{font-variant-numeric:tabular-nums;color:var(--dim)}
 @media(max-width:560px){.bar .in{grid-template-columns:auto minmax(0,1fr)}#time{display:none}}
+#line{grid-column:1/-1;margin:0;font:600 clamp(17px,2.2vw,22px)/1.4 "Noto Serif TC",serif}
 </style>
-<div class="bar"><div class="in">
-<p id="line">夜深了。爐火還旺，酒客低聲說話。</p>
+<div class="bar" id="bar"><div class="in">
+<p id="line"></p>
 <button id="play">播放</button>
-<div id="seek" role="slider" tabindex="0" aria-label="播放位置" aria-valuemin="0" aria-valuemax="127" aria-valuenow="0"><i></i></div>
-<span id="time">0:00 / 2:07</span>
+<div id="seek" role="slider" tabindex="0" aria-label="播放位置" aria-valuemin="0" aria-valuenow="0"></div>
+<span id="time"></span>
 </div></div>
 
 <style>
 main{padding-block:clamp(30px,5vw,56px) 36px}
 main h2{font-size:clamp(26px,3.6vw,36px)}
 main h2 span{font-family:Cinzel,"Noto Serif TC",serif}
-main>p{margin:8px 0 18px;color:var(--dim);max-width:38em}
+main .lead{margin:8px 0 18px;color:var(--dim);max-width:38em}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
 #msg{color:var(--dim)}
 .trk{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;gap:6px 18px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -83,115 +92,159 @@ footer h2{font-size:22px;margin-bottom:10px}
 footer p{margin:0 0 12px;color:var(--dim);max-width:46em}
 footer ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px 28px}
 footer li{font-size:15px}footer small{display:block;color:var(--dim);font-size:13px}
+#songs{display:grid;margin:0 0 34px;border-top:1px solid var(--line)}
+#songs button{display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:56px;font-size:17px;text-align:left}
+#soon p{font:600 clamp(20px,2.6vw,28px)/1.6 "Noto Serif TC",serif;margin:0;max-width:26em}
+[hidden]{display:none!important}
 </style>
 <main class="in">
+<section id="soon" hidden><p></p></section>
+<section id="open">
+<div id="songbox"><h2>歌單</h2><div id="songs" style="margin-top:14px"></div></div>
 <h2><span>Symposion</span> 會飲席</h2>
-<p>古希臘人圍坐喝酒、輪流吟詩彈琴的聚會，叫做 symposion。這裡 15 個聲音各坐一席，按「單獨」就只聽它一個：直笛起音的吹氣聲、大提琴換弓的瞬間，混在一起時很容易漏掉。</p>
+<p class="lead" id="lead"></p>
 <div class="tools"><button id="all">全部一起聽</button><button id="room" aria-pressed="true">房間殘響</button><span id="msg" aria-live="polite"></span></div>
 <div id="tracks"></div>
+</section>
 </main>
 <footer><div class="in">
-<h2>名字的由來</h2>
-<p>奧菲斯計畫（Project Orpheus）為遊戲世界寫音樂。奧菲斯是希臘神話裡彈起琴來，連石頭都會動容的詩人。每個場景借一位神的名字，第一站是酒神戴歐尼修斯（Dionysus）的酒館。</p>
-<h2 style="margin-top:26px">聲音從哪裡來</h2>
-<p>旋律是原創的。樂器全是真人演奏的錄音，再由程式一個音一個音編排成曲。魯特琴用古典吉他模仿，中提琴的部分由大提琴演奏。錄音都來自標示 CC0 的素材，謝謝這些願意公開分享的人。酒館的畫面由 ChatGPT 生成。</p>
-<ul>
-<li><a href="https://github.com/freepats/spanish-classical-guitar">FreePats</a><small>魯特琴（古典吉他）</small></li>
-<li><a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a><small>直笛、框鼓、拍手</small></li>
-<li><a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a><small>小提琴、長笛</small></li>
-<li><a href="https://github.com/sfzinstruments/karoryfer-bigcat.cello">Karoryfer × Bigcat</a><small>大提琴</small></li>
-<li><a href="https://freesound.org/s/132534">inchadney</a><small>壁爐</small></li>
-<li><a href="https://freesound.org/s/625112">sonically_sound</a><small>人群低語</small></li>
-<li><a href="https://freesound.org/s/269395">SirMediabert</a>、<a href="https://freesound.org/s/336521">chrillz3r</a><small>碰杯</small></li>
-</ul>
+<h2>奧菲斯計畫</h2>
+<p>奧菲斯（Orpheus）是希臘神話裡彈起琴來，連石頭都會動容的詩人。這裡有同一間酒館的不同時代，每個時代一種音樂、一位神當店名。</p>
+<h2 id="aboutname" style="margin-top:26px"></h2>
+<p id="about"></p>
+<div id="credit"><h2 style="margin-top:26px">聲音從哪裡來</h2><p id="notes"></p><ul id="links"></ul></div>
+<p style="margin-top:22px">酒館的畫面由 ChatGPT 生成。</p>
 </div></footer>
 
+<script type="application/json" id="data">[{"name":"Dionysus","genre":"奇幻酒館","tagline":"吟遊詩人與他的故事","about":"酒神戴歐尼修斯的酒館，在另一個世界。吟遊詩人每晚都唱不同的故事：英雄、戰場、地下城。","alt":"深夜的酒館，吟遊詩人坐在壁爐旁彈魯特琴，酒客圍著他聽","cover":"cover.jpg","video":"cover.mp4","focus":"55% 40%","glow":["83% 62%","#ff9a45","#e8582a"],"colors":{"bg":"#1e0f10","deep":"#130a0a","line":"#4c2a28","dim":"#d5aea6","hot":"#ff7a3c"},"songs":[{"title":"深夜酒館・吟遊詩人","listen":"直笛起音的吹氣聲、大提琴換弓的瞬間，混在一起時很容易漏掉。","story":[[0,"夜深了。爐火還旺，酒客低聲說話。"],[3.2,"吟遊詩人坐下來，試了試弦。"],[12.23,"他彈起一位英雄的故事。"],[27.68,"笛聲接過旋律，有人用腳打起拍子。"],[42.18,"英雄登場，鼓聲響起。"],[55.34,"那個名字，在場的人都聽過。"],[68.56,"苦戰。整間酒館都屏住呼吸。"],[82.38,"凱旋！所有人一起拍手。"],[94.85,"杯子舉得比屋樑還高。"],[107.54,"最後，只剩下那把魯特琴。"]],"tracks":{"lute_melody":["魯特琴：旋律","故事的主角","#ffc23d"],"lute_chords":["魯特琴：和弦","分散和弦與刷弦","#ffc23d"],"recorder":["直笛","巴洛克次中音直笛","#7fd0e6"],"flute":["長笛","和直笛齊奏，添一點厚度","#7fd0e6"],"fiddle":["小提琴","英雄登場時加入","#ff9d5c"],"viola":["中提琴聲部","由大提琴高把位演奏","#ff9d5c"],"cello":["大提琴","墊在最底下的長音","#ff9d5c"],"big_drum":["大框鼓","每一步的重量","#ff6f61"],"small_drum":["小框鼓","指尖的輕點","#ff6f61"],"foot":["腳踏地","有人跟著打拍子","#ff6f61"],"claps":["酒客拍手","凱旋的段落才出現","#ff6f61"],"murmur":["酒客低語","詩人一開口就安靜下來","#cf9fd0"],"mugs":["杯子碰撞","散落在房間各處","#cf9fd0"],"fire":["壁爐","從頭燒到尾","#cf9fd0"],"applause":["曲終掌聲","最後幾秒","#cf9fd0"]},"notes":"旋律是原創的。樂器全是真人演奏的錄音，再由程式一個音一個音編排成曲。魯特琴用古典吉他模仿，中提琴的部分由大提琴演奏。","credits":[["FreePats","https://github.com/freepats/spanish-classical-guitar","魯特琴（古典吉他）"],["Versilian Community Sample Library","https://github.com/sgossner/VCSL","直笛、框鼓、拍手"],["VSCO 2 Community Edition","https://github.com/sgossner/VSCO-2-CE","小提琴、長笛"],["Karoryfer × Bigcat","https://github.com/sfzinstruments/karoryfer-bigcat.cello","大提琴"],["inchadney","https://freesound.org/s/132534","壁爐"],["sonically_sound","https://freesound.org/s/625112","人群低語"],["SirMediabert","https://freesound.org/s/269395","碰杯"],["chrillz3r","https://freesound.org/s/336521","碰杯"]],"dur":127.31029478458049,"id":"tavern_bard"}],"id":"dionysus"},{"name":"Nyx","genre":"雨夜爵士","tagline":"凌晨一點，計程車剛開走","about":"黑夜女神倪克斯的店，開在下雨的城市。薩克斯風吹給還不想回家的人聽。","alt":"雨夜的爵士酒吧，樂手坐在高腳凳上吹薩克斯風，旁邊是直立鋼琴與檯燈","cover":"cover.jpg","focus":"54% 40%","glow":["81% 15%","#ffcf7a","#d9822b"],"colors":{"bg":"#11131c","deep":"#0a0b12","line":"#30344a","dim":"#b9bdd0","hot":"#f2b84b"},"soon":"第一首歌正在譜曲。樂手有次中音薩克斯風、直立鋼琴、低音提琴和爵士鼓。","songs":[],"id":"nyx"},{"name":"Prometheus","genre":"雨夜電子","tagline":"城市沒睡，機器也沒睡","about":"普羅米修斯為人類盜來火種。到了這個年代，火在燈管裡，也在電路裡。","alt":"未來城市的雨夜酒吧，樂手操作合成器，身後是發光的燈管與整牆的線路","cover":"cover.jpg","focus":"54% 40%","glow":["83% 47%","#ff9a3c","#e2571e"],"colors":{"bg":"#0d1618","deep":"#070d0f","line":"#25424a","dim":"#a9c4c6","hot":"#43d9c6"},"soon":"第一首歌正在譜曲。會有合成器、鼓機、很沉的低音，還有窗外的雨。","songs":[],"id":"prometheus"}]</script>
 <script>
 {
-const $=i=>document.getElementById(i);
-const Y='#ffc23d',B='#7fd0e6',O='#ff9d5c',R='#ff6f61',V='#cf9fd0';
-const INFO={lute_melody:['魯特琴：旋律','故事的主角',Y],lute_chords:['魯特琴：和弦','分散和弦與刷弦',Y],recorder:['直笛','巴洛克次中音直笛',B],flute:['長笛','和直笛齊奏，添一點厚度',B],fiddle:['小提琴','英雄登場時加入',O],viola:['中提琴聲部','由大提琴高把位演奏',O],cello:['大提琴','墊在最底下的長音',O],big_drum:['大框鼓','每一步的重量',R],small_drum:['小框鼓','指尖的輕點',R],foot:['腳踏地','有人跟著打拍子',R],claps:['酒客拍手','凱旋的段落才出現',R],murmur:['酒客低語','詩人一開口就安靜下來',V],mugs:['杯子碰撞','散落在房間各處',V],fire:['壁爐','從頭燒到尾',V],applause:['曲終掌聲','最後幾秒',V]};
-const SECS=[[0,'夜深了。爐火還旺，酒客低聲說話。'],[3.2,'吟遊詩人坐下來，試了試弦。'],[12.23,'他彈起一位英雄的故事。'],[27.68,'笛聲接過旋律，有人用腳打起拍子。'],[42.18,'英雄登場，鼓聲響起。'],[55.34,'那個名字，在場的人都聽過。'],[68.56,'苦戰。整間酒館都屏住呼吸。'],[82.38,'凱旋！所有人一起拍手。'],[94.85,'杯子舉得比屋樑還高。'],[107.54,'最後，只剩下那把魯特琴。']];
-const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const mix=new Audio('audio/mix.mp3');mix.preload='metadata';
-let D=null,T=[],dur=127.35,playing=false,pos=0,t0=0,src=[],solo=null,room=true,ac=null,ready=false,loading=null,conv,roomG,sec='';
-const cur=()=>ready?(playing?Math.min(dur,pos+Math.max(0,ac.currentTime-t0)):pos):(mix.currentTime||pos);
-
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ALBUMS=JSON.parse($('data').textContent),BASE=new URL('./',location.href),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const url=p=>new URL(p,BASE).href,fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const path=w=>w.map((v,x)=>v?`M${x} ${50-Math.max(1,v*.48)}V${50+Math.max(1,v*.48)}`:'').join('');
 const wave=(w,c)=>`<svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path(w)}" stroke="${c}" stroke-width="1.1" fill="none"/></svg><i></i>`;
-fetch('tracks.json').then(r=>r.json()).then(m=>{
-  D=m;dur=m.dur;T=m.tracks.map(k=>({...k,vol:1,mute:false,bufs:[]}));
-  const top=T[0].wave.map((_,i)=>T.reduce((a,k)=>a+(k.wave[i]*k.peak)**2,0)**.5),mx=Math.max(...top);
-  D.level=top.map(v=>v/mx);
-  $('seek').innerHTML=wave(top.map(v=>v/mx*99),'#d99a86');
-  $('tracks').innerHTML=T.map((k,i)=>{const [n,d,c]=INFO[k.id];return `<div class="trk" id="t-${k.id}"><div class="head"><div><b>${n}</b><small>${d}</small></div><button data-solo="${i}" aria-pressed="false" aria-label="單獨聽${n}">單獨</button><button data-mute="${i}" aria-pressed="false" aria-label="靜音${n}">靜音</button></div><div class="wave" data-w="${i}">${wave(k.wave,c)}</div><input type="range" id="v-${k.id}" min="0" max="1.5" step=".01" value="1" aria-label="${n} 音量"></div>`}).join('');
-  paint();
-}).catch(()=>{$('msg').textContent='音軌資料載入失敗，請重新整理。'});
+const mix=new Audio();mix.preload='metadata';
+let ac=null,A=null,S=null;        // A 目前的店,S 目前的歌
 
+$('covers').innerHTML=ALBUMS.map(a=>`<div data-c="${a.id}"></div>`).join('');
+$('doors').innerHTML=ALBUMS.map(a=>`<a href="${url(a.id+'/')}" data-a="${a.id}"><b>${esc(a.name)}</b><span>${esc(a.genre)}</span></a>`).join('');
+
+// ───── 換店: 畫面原地溶接 ─────
+function cover(a){
+  const box=document.querySelector(`[data-c="${a.id}"]`),dir=`albums/${a.id}/`;
+  if(!box.firstChild)box.innerHTML=a.video
+    ?`<video class="cover" src="${url(dir+a.video)}" poster="${url(dir+a.cover)}" ${still?'':'autoplay'} muted loop playsinline aria-label="${esc(a.alt)}" style="object-position:${a.focus}"></video>`
+    :`<img class="cover" src="${url(dir+a.cover)}" alt="${esc(a.alt)}" style="object-position:${a.focus}">`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.cover').forEach(e=>{
+    const on=box.contains(e);e.classList.toggle('on',on);e.setAttribute('aria-hidden',!on);
+    if(e.play&&!still)on?e.play().catch(()=>{}):setTimeout(()=>e.classList.contains('on')||e.pause(),1300)})));
+}
+function enter(id,push){
+  const a=ALBUMS.find(x=>x.id===id)||ALBUMS[0];
+  if(A===a)return;
+  leave();A=a;S=null;cover(a);
+  for(const k in a.colors)document.documentElement.style.setProperty('--'+k,a.colors[k]);
+  const [at,c1,c2]=a.glow;$('glow').style.background=`radial-gradient(circle at ${at},${c1}88,${c2}33 26%,${c2}00 52%)`;$('glow').style.opacity=0;
+  document.title=a.name+' '+a.genre;$('name').textContent=a.name;$('tag').textContent=a.tagline;
+  $('aboutname').textContent=a.name+' '+a.genre;$('about').textContent=a.about;
+  document.querySelectorAll('#doors a').forEach(e=>e.dataset.a===a.id?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  const has=a.songs.length>0;
+  $('bar').hidden=$('open').hidden=$('credit').hidden=!has;$('soon').hidden=has;
+  if(!has)$('soon').firstChild.textContent=a.soon||'第一首歌正在譜曲。';
+  $('songbox').hidden=!has;
+  $('songs').innerHTML=a.songs.map(s=>`<button data-s="${s.id}"><span>${esc(s.title)}</span><span>${fmt(s.dur)}</span></button>`).join('');
+  if(push)history.pushState({},'',url(a.id+'/'));
+  if(has)open(a.songs.find(s=>'#'+s.id===location.hash)||a.songs[0]);
+}
+$('doors').onclick=e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();enter(a.dataset.a,true)};
+addEventListener('popstate',()=>enter(ALBUMS.find(a=>location.pathname.endsWith('/'+a.id+'/'))?.id||ALBUMS[0].id));
+$('songs').onclick=e=>{const b=e.target.closest('button');if(!b)return;leave();history.replaceState({},'','#'+b.dataset.s);open(A.songs.find(s=>s.id===b.dataset.s))};
+
+// ───── 一首歌 ─────
+function open(info){
+  const dir=`albums/${A.id}/${info.id}/`,s=S={info,dir,T:[],dur:info.dur,playing:false,pos:0,t0:0,src:[],solo:null,room:true,ready:false,loading:null,seeked:false};
+  mix.src=url(dir+'mix.mp3');label();$('msg').textContent='';$('tracks').innerHTML='';$('seek').innerHTML='<i></i>';$('seek').setAttribute('aria-valuemax',Math.round(s.dur));
+  document.querySelectorAll('#songs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===info.id));
+  $('lead').textContent=`古希臘人圍坐喝酒、輪流吟詩彈琴的聚會，叫做 symposion。這裡 ${Object.keys(info.tracks).length} 個聲音各坐一席，按「單獨」就只聽它一個：${info.listen}`;
+  $('notes').textContent=info.notes;
+  $('links').innerHTML=info.credits.map(([n,u,d])=>`<li><a href="${esc(u)}">${esc(n)}</a><small>${esc(d)}</small></li>`).join('');
+  fetch(url(dir+'tracks.json')).then(r=>r.json()).then(m=>{
+    if(S!==s)return;
+    s.D=m;s.T=m.tracks.map(k=>({...k,vol:1,mute:false,bufs:[]}));
+    const top=s.T[0].wave.map((_,i)=>s.T.reduce((a,k)=>a+(k.wave[i]*k.peak)**2,0)**.5),mx=Math.max(...top);
+    s.level=top.map(v=>v/mx);$('seek').innerHTML=wave(top.map(v=>v/mx*99),'var(--dim)');
+    $('tracks').innerHTML=s.T.map((k,i)=>{const [n,d,c]=info.tracks[k.id].map(esc);return `<div class="trk" id="t-${k.id}"><div class="head"><div><b>${n}</b><small>${d}</small></div><button data-solo="${i}" aria-pressed="false" aria-label="單獨聽${n}">單獨</button><button data-mute="${i}" aria-pressed="false" aria-label="靜音${n}">靜音</button></div><div class="wave" data-w="${i}">${wave(k.wave,c)}</div><input type="range" id="v-${k.id}" min="0" max="1.5" step=".01" value="1" aria-label="${n} 音量"></div>`}).join('');
+    paint();
+  }).catch(()=>{if(S===s)$('msg').textContent='音軌資料載入失敗，請重新整理。'});
+}
+function leave(){if(!S)return;if(S.playing)pause();S.out?.disconnect();mix.pause();S=null}
+const cur=()=>S.ready?(S.playing?Math.min(S.dur,S.pos+Math.max(0,ac.currentTime-S.t0)):S.pos):(S.playing?mix.currentTime:S.pos);
+const label=()=>$('play').textContent=S?.playing?'暫停':'播放';
 function paint(){
-  T.forEach((k,i)=>{const on=solo===null?!k.mute:solo===i,el=$('t-'+k.id);
-    if(k.gain){let g=on?k.vol:0;if(solo===i)g*=Math.min(14,Math.max(1,.5/k.peak));k.gain.gain.setTargetAtTime(g,ac.currentTime,.012)}
-    el.classList.toggle('off',!on);el.querySelector('[data-solo]').setAttribute('aria-pressed',solo===i);el.querySelector('[data-mute]').setAttribute('aria-pressed',!!k.mute)});
-  $('all').setAttribute('aria-pressed',solo===null&&T.every(k=>!k.mute));$('room').setAttribute('aria-pressed',room);
-  if(roomG)roomG.gain.setTargetAtTime(room?1:0,ac.currentTime,.012);
+  S.T.forEach((k,i)=>{const on=S.solo===null?!k.mute:S.solo===i,el=$('t-'+k.id);
+    if(k.gain){let g=on?k.vol:0;if(S.solo===i)g*=Math.min(14,Math.max(1,.5/k.peak));k.gain.gain.setTargetAtTime(g,ac.currentTime,.012)}
+    el.classList.toggle('off',!on);el.querySelector('[data-solo]').setAttribute('aria-pressed',S.solo===i);el.querySelector('[data-mute]').setAttribute('aria-pressed',!!k.mute)});
+  $('all').setAttribute('aria-pressed',S.solo===null&&S.T.every(k=>!k.mute));$('room').setAttribute('aria-pressed',S.room);
+  if(S.roomG)S.roomG.gain.setTargetAtTime(S.room?1:0,ac.currentTime,.012);
 }
-const halt=()=>{src.forEach(s=>{try{s.stop()}catch{}});src=[]};
+const halt=()=>{S.src.forEach(s=>{try{s.stop()}catch{}});S.src=[]};
 function start(){
-  if(!ready){mix.play().catch(()=>{});playing=true;label();return}
-  halt();t0=ac.currentTime+.06;
-  for(const k of T)for(const b of k.bufs){if(b.at+b.buf.duration<=pos)continue;const s=ac.createBufferSource();s.buffer=b.buf;s.connect(k.gain);s.start(t0+Math.max(0,b.at-pos),Math.max(0,pos-b.at));src.push(s)}
-  playing=true;label();
+  if(!S.ready){if(Math.abs(mix.currentTime-S.pos)>.3)mix.currentTime=S.pos;mix.play().catch(()=>{});S.playing=true;label();return}
+  halt();S.t0=ac.currentTime+.06;
+  for(const k of S.T)for(const b of k.bufs){if(b.at+b.buf.duration<=S.pos)continue;const s=ac.createBufferSource();s.buffer=b.buf;s.connect(k.gain);s.start(S.t0+Math.max(0,b.at-S.pos),Math.max(0,S.pos-b.at));S.src.push(s)}
+  S.playing=true;label();
 }
-function pause(){pos=cur();playing=false;ready?halt():mix.pause();label()}
-const label=()=>$('play').textContent=playing?'暫停':'播放';
-function seek(t){pos=Math.max(0,Math.min(dur-.2,t));if(!ready)mix.currentTime=pos;else if(playing)start()}
+function pause(){S.pos=cur();S.playing=false;S.ready?halt():mix.pause();label()}
+function seek(t){S.pos=Math.max(0,Math.min(S.dur-.2,t));if(!S.ready)mix.currentTime=S.pos;else if(S.playing)start()}
 
-// 整首先播混音檔;第一次要拆開時才下載 15 條分軌
+// 整首先播混音檔;第一次要拆開時才下載分軌
 function split(){
-  if(ready)return ac.resume();
-  if(loading){ac.resume();return loading}
-  const AC=window.AudioContext||window.webkitAudioContext,phone=matchMedia('(pointer:coarse)').matches;
-  try{ac=new AC({sampleRate:phone?32000:44100})}catch{ac=new AC()}
+  const s=S;
+  if(!ac){const AC=window.AudioContext||window.webkitAudioContext,phone=matchMedia('(pointer:coarse)').matches;try{ac=new AC({sampleRate:phone?32000:44100})}catch{ac=new AC()}}
   ac.resume();
-  return loading=(async()=>{
-    const dec=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f);const a=await r.arrayBuffer();return new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))};
-    const out=ac.destination;roomG=ac.createGain();roomG.connect(out);
-    conv=ac.createConvolver();conv.normalize=false;conv.buffer=await dec('audio/room.wav');
-    const g=ac.createGain();g.gain.value=D.irgain*44100/ac.sampleRate;conv.connect(g);g.connect(roomG);
-    let n=0;const tot=T.reduce((a,k)=>a+k.files.length,0);
-    for(const k of T){k.gain=ac.createGain();k.gain.connect(out);const s=ac.createGain();s.gain.value=k.wet;k.gain.connect(s);s.connect(conv);
+  if(s.ready)return Promise.resolve();
+  if(s.loading)return s.loading;
+  return s.loading=(async()=>{
+    const dec=async f=>{const r=await fetch(url(s.dir+f));if(!r.ok)throw Error(f);const a=await r.arrayBuffer();if(S!==s)throw Error('left');return new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))};
+    const out=s.out=ac.createGain();out.connect(ac.destination);s.roomG=ac.createGain();s.roomG.connect(out);
+    const conv=ac.createConvolver();conv.normalize=false;conv.buffer=await dec('audio/room.wav');
+    const g=ac.createGain();g.gain.value=s.D.irgain*44100/ac.sampleRate;conv.connect(g);g.connect(s.roomG);
+    let n=0;const tot=s.T.reduce((a,k)=>a+k.files.length,0);
+    for(const k of s.T){k.bufs=[];k.gain=ac.createGain();k.gain.connect(out);const w=ac.createGain();w.gain.value=k.wet;k.gain.connect(w);w.connect(conv);
       for(const [f,at] of k.files){k.bufs.push({at,buf:await dec(f)});$('msg').textContent=`正在把聲音拆開 ${Math.round(++n/tot*100)}%`}}
-    const was=playing;pos=mix.currentTime||pos;mix.pause();ready=true;$('msg').textContent='';paint();if(was)start();
-  })().catch(e=>{loading=null;$('msg').textContent='載入失敗，請再按一次。';throw e});
+    const was=s.playing;s.pos=cur();mix.pause();s.ready=true;$('msg').textContent='';paint();if(was)start();
+  })().catch(e=>{s.loading=null;if(S===s)$('msg').textContent='載入失敗，請再按一次。';throw e});
 }
 function toSound(i){                                   // 這一軌現在沒聲音,就跳到有聲音的地方
-  const t=cur(),a=T[i].wave.map((v,x)=>v>2?x*dur/600:-1).filter(x=>x>=0);
+  const t=cur(),a=S.T[i].wave.map((v,x)=>v>2?x*S.dur/600:-1).filter(x=>x>=0);
   if(!a.some(x=>x>t-1&&x<t+3))seek((a.find(x=>x>t)??a[0])-.4);
 }
-$('tracks').onclick=async e=>{
+const ready=async f=>{const s=S;paint();try{await split()}catch{return}if(S===s){paint();f?.()}};
+$('tracks').onclick=e=>{
   const s=e.target.closest('[data-solo]'),m=e.target.closest('[data-mute]'),w=e.target.closest('[data-w]');
-  if(w){const r=w.getBoundingClientRect();return seek((e.clientX-r.left)/r.width*dur)}
-  if(s){const i=+s.dataset.solo;solo=solo===i?null:i}else if(m){const k=T[+m.dataset.mute];k.mute=!k.mute;solo=null}else return;
-  paint();
-  try{await split()}catch{return}
-  paint();if(solo!==null){toSound(solo);if(!playing)start()}
+  if(w){const r=w.getBoundingClientRect();return seek((e.clientX-r.left)/r.width*S.dur)}
+  if(s){const i=+s.dataset.solo;S.solo=S.solo===i?null:i}else if(m){const k=S.T[+m.dataset.mute];k.mute=!k.mute;S.solo=null}else return;
+  ready(()=>{if(S.solo!==null){toSound(S.solo);if(!S.playing)start()}});
 };
-$('tracks').oninput=async e=>{const k=T.find(k=>'v-'+k.id===e.target.id);if(!k)return;k.vol=+e.target.value;try{await split()}catch{return}paint()};
-$('all').onclick=()=>{solo=null;T.forEach(k=>k.mute=false);paint()};
-$('room').onclick=async()=>{room=!room;paint();try{await split()}catch{return}paint()};
-$('play').onclick=()=>{if(ac)ac.resume();playing?pause():start()};
-$('seek').onclick=e=>{const r=$('seek').getBoundingClientRect();seek((e.clientX-r.left)/r.width*dur)};
+$('tracks').oninput=e=>{const k=S.T.find(k=>'v-'+k.id===e.target.id);if(k){k.vol=+e.target.value;ready()}};
+$('all').onclick=()=>{S.solo=null;S.T.forEach(k=>k.mute=false);paint()};
+$('room').onclick=()=>{S.room=!S.room;ready()};
+$('play').onclick=()=>{ac?.resume();S.playing?pause():start()};
+$('seek').onclick=e=>{const r=$('seek').getBoundingClientRect();seek((e.clientX-r.left)/r.width*S.dur)};
 $('seek').onkeydown=e=>{const d={ArrowRight:5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();seek(cur()+d)}};
-mix.onended=()=>{playing=false;pos=0;mix.currentTime=0;label()};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=$('scene');v.removeAttribute('autoplay');v.pause()}
+mix.onended=()=>{if(S&&!S.ready){S.playing=false;S.pos=0;label()}};
+
+enter('dionysus');
 (function tick(){
-  let t=cur();
-  if(ready&&playing&&t>=dur-.05){pause();pos=0;t=0}
-  document.documentElement.style.setProperty('--p',t/dur);
-  const c=fmt(t)+' / '+fmt(dur);if($('time').textContent!==c){$('time').textContent=c;$('seek').setAttribute('aria-valuenow',Math.round(t));$('seek').setAttribute('aria-valuetext',c)}
-  let s=0;SECS.forEach((x,i)=>{if(t>=x[0]-.05)s=i});sec=$('msg').textContent||SECS[s][1];if($('line').textContent!==sec)$('line').textContent=sec
-  if(D&&!still)$('glow').style.opacity=playing?(.85*D.level[Math.min(599,Math.floor(t/dur*600))]).toFixed(2):0;
+  if(S){
+    let t=cur();
+    if(S.ready&&S.playing&&t>=S.dur-.05){pause();S.pos=0;t=0}
+    document.documentElement.style.setProperty('--p',t/S.dur);
+    const c=fmt(t)+' / '+fmt(S.dur);if($('time').textContent!==c){$('time').textContent=c;$('seek').setAttribute('aria-valuenow',Math.round(t));$('seek').setAttribute('aria-valuetext',c)}
+    let l=S.info.story[0][1];S.info.story.forEach(x=>{if(t>=x[0]-.05)l=x[1]});l=$('msg').textContent||l;if($('line').textContent!==l)$('line').textContent=l;
+    if(S.level&&!still)$('glow').style.opacity=S.playing?(.85*S.level[Math.min(599,Math.floor(t/S.dur*600))]).toFixed(2):0;
+  }
   requestAnimationFrame(tick);
 })();
 }
