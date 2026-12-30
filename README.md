@@ -5,7 +5,7 @@
 來聽：<https://tuantsungshiang.github.io/game_music_Public/>
 
 - **Dionysus**：奇幻酒館
-- **Nyx**：雨夜爵士（譜曲中）
+- **Nyx**：雨夜爵士
 - **Prometheus**：雨夜電子（譜曲中）
 
 每首歌的錄音素材來源，列在頁面最下方。
