@@ -80,10 +80,10 @@ main h2 span{font-family:Cinzel,"Noto Serif TC",serif}
 main .lead{margin:8px 0 18px;color:var(--dim);max-width:38em}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
 #msg{color:var(--dim)}
-.trk{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;gap:6px 18px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.trk{display:grid;grid-template-columns:276px minmax(0,1fr) 110px;gap:6px 18px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .trk b{display:block;font-size:17px;line-height:1.35}.trk small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
 .trk.off svg,.trk.off input{opacity:.3}.trk.off .head div{opacity:.6}
-.head{display:flex;gap:8px;align-items:center}.head div{flex:1}.head button{padding:0 11px;font-size:14px}
+.head{display:flex;gap:8px;align-items:center}.head div{flex:1}.head button{padding:0 6px;min-width:60px;font-size:14px}.head [aria-busy=true]{opacity:.7}
 .wave{position:relative;height:54px;background:var(--deep);border-radius:4px;overflow:hidden;cursor:pointer;touch-action:pan-y}
 .wave svg{position:absolute;inset:0;width:100%;height:100%}.wave i{position:absolute;inset-block:0;left:calc(var(--p,0)*100%);width:2px;background:var(--ink)}
 input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
@@ -164,7 +164,7 @@ $('songs').onclick=e=>{const b=e.target.closest('button');if(!b)return;leave();h
 
 // ───── 一首歌 ─────
 function open(info){
-  const dir=`albums/${A.id}/${info.id}/`,s=S={info,dir,T:[],dur:info.dur,playing:false,pos:0,t0:0,src:[],solo:null,room:true,ready:false,loading:null,seeked:false};
+  const dir=`albums/${A.id}/${info.id}/`,s=S={info,dir,T:[],dur:info.dur,playing:false,pos:0,t0:0,src:[],solo:null,room:true,how:'mix',got:0};
   mix.src=url(dir+'mix.mp3');label();$('msg').textContent='';$('tracks').innerHTML='';$('seek').innerHTML='<i></i>';$('seek').setAttribute('aria-valuemax',Math.round(s.dur));
   document.querySelectorAll('#songs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===info.id));
   $('lead').textContent=`古希臘人圍坐喝酒、輪流吟詩彈琴的聚會，叫做 symposion。這裡 ${Object.keys(info.tracks).length} 個聲音各坐一席，按「單獨」就只聽它一個：${info.listen}`;
@@ -172,7 +172,7 @@ function open(info){
   $('links').innerHTML=info.credits.map(([n,u,d])=>`<li><a href="${esc(u)}">${esc(n)}</a><small>${esc(d)}</small></li>`).join('');
   fetch(url(dir+'tracks.json')).then(r=>r.json()).then(m=>{
     if(S!==s)return;
-    s.D=m;s.T=m.tracks.map(k=>({...k,vol:1,mute:false,bufs:[]}));
+    s.D=m;s.T=m.tracks.map(k=>({...k,vol:1,mute:false,bufs:[],done:false,err:false,p:null}));
     const top=s.T[0].wave.map((_,i)=>s.T.reduce((a,k)=>a+(k.wave[i]*k.peak)**2,0)**.5),mx=Math.max(...top);
     s.level=top.map(v=>v/mx);$('seek').innerHTML=wave(top.map(v=>v/mx*99),'var(--dim)');
     $('tracks').innerHTML=s.T.map((k,i)=>{const [n,d,c]=info.tracks[k.id].map(esc);return `<div class="trk" id="t-${k.id}"><div class="head"><div><b>${n}</b><small>${d}</small></div><button data-solo="${i}" aria-pressed="false" aria-label="單獨聽${n}">單獨</button><button data-mute="${i}" aria-pressed="false" aria-label="靜音${n}">靜音</button></div><div class="wave" data-w="${i}">${wave(k.wave,c)}</div><input type="range" id="v-${k.id}" min="0" max="1.5" step=".01" value="1" aria-label="${n} 音量"></div>`}).join('');
@@ -180,61 +180,93 @@ function open(info){
   }).catch(()=>{if(S===s)$('msg').textContent='音軌資料載入失敗，請重新整理。'});
 }
 function leave(){if(!S)return;if(S.playing)pause();S.out?.disconnect();mix.pause();S=null}
-const cur=()=>S.ready?(S.playing?Math.min(S.dur,S.pos+Math.max(0,ac.currentTime-S.t0)):S.pos):(S.playing?mix.currentTime:S.pos);
+// S.how: mix 播整首的混音檔 / parts 播拆開的分軌 / wait 等「單獨」的那一軌載好 (這時先安靜,不放整首)
+const cur=()=>!S.playing||S.how==='wait'?S.pos:S.how==='mix'?mix.currentTime:Math.min(S.dur,S.pos+Math.max(0,ac.currentTime-S.t0));
 const label=()=>$('play').textContent=S?.playing?'暫停':'播放';
 function paint(){
   S.T.forEach((k,i)=>{const on=S.solo===null?!k.mute:S.solo===i,el=$('t-'+k.id);
     if(k.gain){let g=on?k.vol:0;if(S.solo===i)g*=Math.min(14,Math.max(1,.5/k.peak));k.gain.gain.setTargetAtTime(g,ac.currentTime,.012)}
-    el.classList.toggle('off',!on);el.querySelector('[data-solo]').setAttribute('aria-pressed',S.solo===i);el.querySelector('[data-mute]').setAttribute('aria-pressed',!!k.mute)});
+    el.classList.toggle('off',!on);const a=el.querySelector('[data-solo]'),b=el.querySelector('[data-mute]'),wait=(e,on,name,err)=>{e.textContent=on?(err?'重試':'載入中'):name;e.setAttribute('aria-busy',on&&!err)};
+    a.setAttribute('aria-pressed',S.solo===i);b.setAttribute('aria-pressed',!!k.mute);
+    wait(a,S.solo===i&&!k.done,'單獨',k.err);wait(b,k.mute&&S.solo===null&&S.how==='mix','靜音',stuck())});
   $('all').setAttribute('aria-pressed',S.solo===null&&S.T.every(k=>!k.mute));$('room').setAttribute('aria-pressed',S.room);
   if(S.roomG)S.roomG.gain.setTargetAtTime(S.room?1:0,ac.currentTime,.012);
 }
 const halt=()=>{S.src.forEach(s=>{try{s.stop()}catch{}});S.src=[]};
-function start(){
-  if(!S.ready){if(Math.abs(mix.currentTime-S.pos)>.3)mix.currentTime=S.pos;mix.play().catch(()=>{});S.playing=true;label();return}
-  halt();S.t0=ac.currentTime+.06;
-  for(const k of S.T)for(const b of k.bufs){if(b.at+b.buf.duration<=S.pos)continue;const s=ac.createBufferSource();s.buffer=b.buf;s.connect(k.gain);s.start(S.t0+Math.max(0,b.at-S.pos),Math.max(0,S.pos-b.at));S.src.push(s)}
-  S.playing=true;label();
+function schedule(k){                                 // 把一軌接進正在播的時間上;晚載好的也接得上
+  for(const b of k.bufs){
+    const at=S.t0+b.at-S.pos,go=Math.max(at,S.t0,ac.currentTime+.02);if(go-at>=b.buf.duration)continue;
+    const s=ac.createBufferSource();s.buffer=b.buf;s.connect(k.gain);s.start(go,go-at);S.src.push(s)}
 }
-function pause(){S.pos=cur();S.playing=false;S.ready?halt():mix.pause();label()}
-function seek(t){S.pos=Math.max(0,Math.min(S.dur-.2,t));if(!S.ready)mix.currentTime=S.pos;else if(S.playing)start()}
+function start(){
+  S.playing=true;label();
+  if(S.how==='wait')return;
+  if(S.how==='mix'){if(Math.abs(mix.currentTime-S.pos)>.3)mix.currentTime=S.pos;mix.play().catch(()=>{});return}
+  halt();S.t0=ac.currentTime+.06;S.T.forEach(k=>k.done&&schedule(k));
+}
+function pause(){S.pos=cur();S.playing=false;halt();mix.pause();label()}
+function seek(t){S.pos=Math.max(0,Math.min(S.dur-.2,t));if(S.how==='mix')mix.currentTime=S.pos;else if(S.playing)start()}
 
-// 整首先播混音檔;第一次要拆開時才下載分軌
-function split(){
+// 整首播混音檔。按「單獨」就先停掉整首,優先載那一軌;其他的在背景載,手機只載有按的,省流量和記憶體
+const lean=matchMedia('(pointer:coarse)').matches||!!navigator.connection?.saveData;
+const all=()=>S.T.every(k=>k.done),plain=()=>S.solo===null&&S.room&&S.T.every(k=>!k.mute&&k.vol===1),stuck=()=>!S.bg&&S.T.some(k=>k.err&&!k.p);
+function setup(){
   const s=S;
   if(!ac){const AC=window.AudioContext||window.webkitAudioContext,phone=matchMedia('(pointer:coarse)').matches;try{ac=new AC({sampleRate:phone?(s.dur>120?22050:32000):44100})}catch{ac=new AC()}}
   ac.resume();
-  if(s.ready)return Promise.resolve();
-  if(s.loading)return s.loading;
-  return s.loading=(async()=>{
-    const dec=async f=>{const r=await fetch(url(s.dir+f));if(!r.ok)throw Error(f);const a=await r.arrayBuffer();if(S!==s)throw Error('left');return new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))};
-    const out=s.out=ac.createGain();out.connect(ac.destination);s.roomG=ac.createGain();s.roomG.connect(out);
-    const conv=ac.createConvolver();conv.normalize=false;conv.buffer=await dec('audio/room.wav');
-    const g=ac.createGain();g.gain.value=s.D.irgain*44100/ac.sampleRate;conv.connect(g);g.connect(s.roomG);
-    let n=0;const tot=s.T.reduce((a,k)=>a+k.files.length,0);
-    for(const k of s.T){k.bufs=[];k.gain=ac.createGain();k.gain.connect(out);const w=ac.createGain();w.gain.value=k.wet;k.gain.connect(w);w.connect(conv);
-      for(const [f,at] of k.files){k.bufs.push({at,buf:await dec(f)});$('msg').textContent=`正在把聲音拆開 ${Math.round(++n/tot*100)}%`}}
-    const was=s.playing;s.pos=cur();mix.pause();s.ready=true;$('msg').textContent='';paint();if(was)start();
-  })().catch(e=>{s.loading=null;if(S===s)$('msg').textContent='載入失敗，請再按一次。';throw e});
+  if(s.out)return;
+  s.out=ac.createGain();s.out.connect(ac.destination);s.roomG=ac.createGain();s.roomG.connect(s.out);
+  const conv=ac.createConvolver(),g=ac.createGain();conv.normalize=false;g.gain.value=s.D.irgain*44100/ac.sampleRate;conv.connect(g);g.connect(s.roomG);
+  dec(s,'audio/room.wav').then(b=>{conv.buffer=b}).catch(()=>{});
+  for(const k of s.T){k.gain=ac.createGain();k.gain.gain.value=0;k.gain.connect(s.out);const w=ac.createGain();w.gain.value=k.wet;k.gain.connect(w);w.connect(conv)}
+}
+async function dec(s,f){                               // 下載一個檔並解開;網路斷一下就自己再試兩次
+  for(let n=0;;n++)try{const r=await fetch(url(s.dir+f));if(!r.ok)throw Error(f);const a=await r.arrayBuffer();if(S!==s)throw Error('left');return await new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))}
+  catch(e){if(S!==s||n>1)throw e;await new Promise(ok=>setTimeout(ok,700*(n+1)))}
+}
+const get=(s,k)=>k.done?Promise.resolve():k.p||=(async()=>{
+  k.err=false;
+  try{const bufs=[];for(const [f,at] of k.files){if(s.solo!==null&&s.T[s.solo]!==k)await s.T[s.solo].p;bufs.push({at,buf:await dec(s,f)});s.got++;if(S===s)say()}
+    if(S!==s)return;k.bufs=bufs;k.done=true;if(s.how==='parts'&&s.playing)schedule(k)}
+  catch{k.err=true;k.p=null}
+  if(S===s)settle();
+})();
+function rest(s){s.bg||=(async()=>{for(const k of s.T){if(S!==s)return;await get(s,k)}})().finally(()=>{s.bg=null;if(S===s)settle()})}
+function say(){
+  const k=S.solo===null?null:S.T[S.solo],n=S.T.reduce((a,k)=>a+k.files.length,0);
+  $('msg').textContent=S.how==='wait'?(k.err?'載入失敗，按「重試」再試一次。':`正在載入「${S.info.tracks[k.id][0]}」…`):S.how==='mix'&&!plain()?(stuck()?'有些聲音載入失敗，按「重試」再試一次。':`正在把聲音拆開 ${Math.min(99,Math.round(S.got/n*100))}%`):'';
+}
+function settle(){                                     // 看現在要聽什麼、載好了沒,決定播哪一種
+  const s=S,k=s.solo===null?null:s.T[s.solo],how=k?(k.done?'parts':'wait'):all()&&!(plain()&&s.how==='mix')?'parts':'mix';
+  if(how!==s.how){const was=s.playing;pause();s.how=how;if(how==='mix')mix.currentTime=s.pos;if(was)start()}
+  paint();say();
+}
+function change(){
+  const s=S;setup();if(s.solo!==null)get(s,s.T[s.solo]);
+  if(s.solo!==null?!lean:!plain())rest(s);
+  settle();
 }
 function toSound(i){                                   // 這一軌現在沒聲音,就跳到有聲音的地方
   const t=cur(),a=S.T[i].wave.map((v,x)=>v>2?x*S.dur/600:-1).filter(x=>x>=0);
-  if(!a.some(x=>x>t-1&&x<t+3))seek((a.find(x=>x>t)??a[0])-.4);
+  if(!a.some(x=>x>t-.4&&x<t+1.2))seek((a.find(x=>x>t)??a[0])-.4);
 }
-const ready=async f=>{const s=S;paint();try{await split()}catch{return}if(S===s){paint();f?.()}};
 $('tracks').onclick=e=>{
   const s=e.target.closest('[data-solo]'),m=e.target.closest('[data-mute]'),w=e.target.closest('[data-w]');
   if(w){const r=w.getBoundingClientRect();return seek((e.clientX-r.left)/r.width*S.dur)}
-  if(s){const i=+s.dataset.solo;S.solo=S.solo===i?null:i}else if(m){const k=S.T[+m.dataset.mute];k.mute=!k.mute;S.solo=null}else return;
-  ready(()=>{if(S.solo!==null){toSound(S.solo);if(!S.playing)start()}});
+  if(s){const i=+s.dataset.solo,again=S.solo===i;       // 載入中再按不會取消,失敗時再按是重試
+    if(again&&S.T[i].done)S.solo=null;else S.solo=i;
+    change();if(S.solo!==null&&!again){toSound(i);if(!S.playing)start()}
+  }else if(m){const k=S.T[+m.dataset.mute];
+    if(!(k.mute&&S.solo===null&&S.how==='mix')){k.mute=!k.mute;S.solo=null}
+    change()}
 };
-$('tracks').oninput=e=>{const k=S.T.find(k=>'v-'+k.id===e.target.id);if(k){k.vol=+e.target.value;ready()}};
-$('all').onclick=()=>{S.solo=null;S.T.forEach(k=>k.mute=false);paint()};
-$('room').onclick=()=>{S.room=!S.room;ready()};
+$('tracks').oninput=e=>{const k=S.T.find(k=>'v-'+k.id===e.target.id);if(k){k.vol=+e.target.value;change()}};
+$('all').onclick=()=>{if(!S.T.length)return;S.solo=null;S.T.forEach(k=>k.mute=false);change()};
+$('room').onclick=()=>{if(!S.T.length)return;S.room=!S.room;change()};
 $('play').onclick=()=>{ac?.resume();S.playing?pause():start()};
 $('seek').onclick=e=>{const r=$('seek').getBoundingClientRect();seek((e.clientX-r.left)/r.width*S.dur)};
 $('seek').onkeydown=e=>{const d={ArrowRight:5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();seek(cur()+d)}};
-mix.onended=()=>{if(S&&!S.ready){S.playing=false;S.pos=0;label();again()}};
+mix.onended=()=>{if(S&&S.how==='mix'){S.playing=false;S.pos=0;label();again()}};
 
 // 播完之後: 停下來、重播這首、整間店連播
 const LOOP=['播完就停','重播這首','整間店連播'];
@@ -251,7 +283,7 @@ enter('prometheus');
 (function tick(){
   if(S){
     let t=cur();
-    if(S.ready&&S.playing&&t>=S.dur-.05){pause();S.pos=0;t=0;again()}
+    if(S.how==='parts'&&S.playing&&t>=S.dur-.05){pause();S.pos=0;t=0;again()}
     document.documentElement.style.setProperty('--p',t/S.dur);
     const c=fmt(t)+' / '+fmt(S.dur);if($('time').textContent!==c){$('time').textContent=c;$('seek').setAttribute('aria-valuenow',Math.round(t));$('seek').setAttribute('aria-valuetext',c)}
     let l=S.info.story[0][1];S.info.story.forEach(x=>{if(t>=x[0]-.05)l=x[1]});l=$('msg').textContent||l;if($('line').textContent!==l)$('line').textContent=l;
